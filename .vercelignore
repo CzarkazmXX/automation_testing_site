@@ -1,0 +1,45 @@
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Tests
+tests/
+pytest.ini
+
+# Database files (won't work on Vercel anyway)
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Documentation (optional - you can deploy docs if you want)
+docs/
+
+# Local scripts
+run.py
+SETUP_COMPLETE.bat
+QUICK_SETUP.bat
+
+# Node modules (if any)
+node_modules/
+
+# Environment files
+.env
+.env.local

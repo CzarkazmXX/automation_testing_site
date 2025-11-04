@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - E-Commerce Demo{% endblock %}
+
+{% block content %}
+<h1>Shopping Cart</h1>
+
+{% if cart.items %}
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart.items %}
+            <tr data-item-id="{{ item.id }}">
+                <td>{{ item.product.name }}</td>
+                <td>${{ "%.2f"|format(item.price_at_addition) }}</td>
+                <td>
+                    <!-- BUG #4: No validation for negative quantities -->
+                    <input type="number" class="form-control quantity-input" 
+                           value="{{ item.quantity }}" 
+                           data-item-id="{{ item.id }}"
+                           style="width: 80px;">
+                </td>
+                <td class="item-total">${{ "%.2f"|format(item.price_at_addition * item.quantity) }}</td>
+                <td>
+                    <button class="btn btn-sm btn-danger remove-item-btn" data-item-id="{{ item.id }}">Remove</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="row">
+    <div class="col-md-6 offset-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Order Summary</h5>
+                <p>Subtotal: <span id="cart-subtotal">${{ "%.2f"|format(subtotal) }}</span></p>
+                <hr>
+                <h4>Total: <span id="cart-total">${{ "%.2f"|format(subtotal) }}</span></h4>
+                <a href="{{ url_for('main.checkout') }}" class="btn btn-success btn-block w-100">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">Your cart is empty.</div>
+<a href="{{ url_for('main.index') }}" class="btn btn-primary">Continue Shopping</a>
+{% endif %}
+{% endblock %}
