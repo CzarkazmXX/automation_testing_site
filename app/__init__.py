@@ -18,8 +18,15 @@ def create_app():
     # Configuration
     app.config['SECRET_KEY'] = 'dev-secret-key-not-for-production'
     
-    # Use simple SQLite for Railway/local
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///ecommerce.db'
+    # Use /tmp for database on Render (only writable location)
+    # Falls back to local instance/ folder for development
+    if os.environ.get('RENDER'):
+        db_path = '/tmp/ecommerce.db'
+    else:
+        os.makedirs('instance', exist_ok=True)
+        db_path = 'instance/ecommerce.db'
+    
+    app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     
     # BUG #6: Session timeout set very short (100 seconds) for testing
